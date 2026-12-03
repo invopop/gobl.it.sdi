@@ -39,9 +39,16 @@ func citesLaw2027(inv *bill.Invoice) bool {
 	return inv != nil && !inv.IssueDate.Before(legalReferences2027From.Date)
 }
 
-// findRiferimentoNormativo gives the legal reference for the exemption code in
-// ext. A VAT tax note with the same code wins, then the text for the invoice's
-// issue date.
+// findRiferimentoNormativo returns the text of the law that justifies the
+// exemption code in ext (it-sdi-exempt, such as N2.1). It looks in order for:
+//
+//  1. the text of a VAT tax note on the invoice with the same exemption code,
+//     so customers can write their own reference;
+//  2. for invoices issued from 1 January 2027, the code's text citing
+//     D.Lgs. 10/2026, if it has one (N1, N2.1, N3.2 and N7);
+//  3. the code's Italian description in the addon.
+//
+// It returns an empty string when ext has no exemption code.
 func findRiferimentoNormativo(inv *bill.Invoice, ext tax.Extensions) string {
 	nature := cbc.Code(exemptExtensionCode(ext))
 	if nature == cbc.CodeEmpty {
