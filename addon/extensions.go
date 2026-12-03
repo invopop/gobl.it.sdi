@@ -356,8 +356,8 @@ var extensions = []*cbc.Definition{
 			{
 				Code: "N2.1",
 				Name: i18n.String{
-					i18n.EN: "Not subject pursuant to Art. 7, DPR 633/72",
-					i18n.IT: "Non soggette ex. art. 7 del D.P.R. 633/72",
+					i18n.EN: "Not subject pursuant to Arts. 7 to 7-septies, DPR 633/72",
+					i18n.IT: "Non soggette ex artt. da 7 a 7-septies del D.P.R. 633/72",
 				},
 			},
 			{

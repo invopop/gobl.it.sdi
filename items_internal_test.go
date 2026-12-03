@@ -31,7 +31,7 @@ func TestFindRiferimentoNormativo(t *testing.T) {
 
 	t.Run("cites DPR 633/72 before 2027", func(t *testing.T) {
 		assert.Equal(t, "Escluse ex. art. 15 del D.P.R. 633/1972", findRiferimentoNormativo(inv2026, exemptExt("N1")))
-		assert.Equal(t, "Non soggette ex. art. 7 del D.P.R. 633/72", findRiferimentoNormativo(inv2026, exemptExt("N2.1")))
+		assert.Equal(t, "Non soggette ex artt. da 7 a 7-septies del D.P.R. 633/72", findRiferimentoNormativo(inv2026, exemptExt("N2.1")))
 		assert.Equal(t, "Non imponibili - cessioni intracomunitarie", findRiferimentoNormativo(inv2026, exemptExt("N3.2")))
 		assert.Equal(t, "IVA assolta in altro stato UE ex art. 7-octies lett. a, b, art. 74-sexies DPR 633/72", findRiferimentoNormativo(inv2026, exemptExt("N7")))
 	})
