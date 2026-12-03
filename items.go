@@ -7,15 +7,13 @@ import (
 	sdi "github.com/invopop/gobl.it.sdi/addon"
 	"github.com/invopop/gobl/bill"
 	"github.com/invopop/gobl/catalogues/untdid"
-	"github.com/invopop/gobl/i18n"
 	"github.com/invopop/gobl/org"
 	"github.com/invopop/gobl/tax"
 )
 
 const (
-	naturaN21               = "N2.1"
-	tipoDatoINVCONT         = "INVCONT"
-	riferimentoTestoINVCONT = "Inversione contabile - art. 21 c.6 bis lett. a) DPR 633/72"
+	naturaN21       = "N2.1"
+	tipoDatoINVCONT = "INVCONT"
 )
 
 // GoodsServices contains all data related to the goods and services sold.
@@ -110,7 +108,7 @@ func generateLineDetails(inv *bill.Invoice) []*LineDetail {
 			if d.TaxNature == naturaN21 && inv.HasTags(tax.TagReverseCharge) {
 				d.OtherData = append(d.OtherData, &OtherData{
 					DataType:      tipoDatoINVCONT,
-					TextReference: riferimentoTestoINVCONT,
+					TextReference: riferimentoTestoReverseCharge(inv),
 				})
 			}
 		}
@@ -234,7 +232,7 @@ func generateTaxSummary(inv *bill.Invoice) []*TaxSummary {
 			TaxableAmount:  formatAmount2(&rateTotal.Base),
 			TaxAmount:      formatAmount2(&rateTotal.Amount),
 			TaxLiability:   taxLiability,
-			LegalReference: findRiferimentoNormativo(rateTotal),
+			LegalReference: findRiferimentoNormativo(inv, rateTotal.Ext),
 		})
 	}
 
@@ -272,16 +270,4 @@ func extractLinePriceAdjustments(line *bill.Line) []*PriceAdjustment {
 	}
 
 	return list
-}
-
-func findRiferimentoNormativo(rateTotal *tax.RateTotal) string {
-	nature := exemptExtensionCode(rateTotal.Ext)
-	def := tax.ExtensionForKey(sdi.ExtKeyExempt)
-	for _, c := range def.Values {
-		if c.Code.String() == nature {
-			return c.Name[i18n.IT]
-		}
-	}
-
-	return ""
 }
