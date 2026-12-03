@@ -420,6 +420,13 @@ func TestSimplifiedInvoiceLimit(t *testing.T) {
 		assert.NoError(t, rules.Validate(inv))
 	})
 
+	t.Run("third-sector flat rate regime keeps the limit", func(t *testing.T) {
+		inv := overLimit(t)
+		inv.Supplier.Ext = tax.ExtensionsOf(cbc.CodeMap{sdi.ExtKeyFiscalRegime: "RF21"})
+		require.NoError(t, inv.Calculate())
+		assert.ErrorContains(t, rules.Validate(inv), "simplified invoice total cannot exceed 400.00 EUR")
+	})
+
 	t.Run("correcting a preceding invoice", func(t *testing.T) {
 		inv := overLimit(t)
 		inv.Type = bill.InvoiceTypeCreditNote

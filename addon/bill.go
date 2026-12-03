@@ -245,6 +245,15 @@ func billInvoiceRules() *rules.Set {
 			is.Func("payment instructions check", invoicePaymentInstructionsPresent),
 		),
 		rules.Field("tax",
+			// A VAT note with an exemption code replaces RiferimentoNormativo,
+			// a String100LatinType.
+			rules.Field("notes",
+				rules.Each(
+					rules.Assert("73", "VAT tax note with an exemption code must be 100 Latin-1 characters or fewer",
+						is.Func("exemption note fits", taxNoteExemptTextFits),
+					),
+				),
+			),
 			rules.Field("ext",
 				rules.Assert("23",
 					fmt.Sprintf("'%s' FSM10 goes with document types TD07, TD08 and TD09 only", ExtKeyFormat),
@@ -629,4 +638,14 @@ func itemUnitLabelFits(val any) bool {
 	meta, _ := val.(cbc.Meta)
 	label := meta[MetaKeyUnitLabel]
 	return label == "" || string10.MatchString(label)
+}
+
+// taxNoteExemptTextFits checks that a VAT note carrying an exemption code can
+// be written as RiferimentoNormativo.
+func taxNoteExemptTextFits(val any) bool {
+	n, ok := val.(*tax.Note)
+	if !ok || n == nil || n.Category != tax.CategoryVAT || !n.Ext.Has(ExtKeyExempt) {
+		return true
+	}
+	return utf8.RuneCountInString(n.Text) <= 100 && validateLatin1String(n.Text) == nil
 }

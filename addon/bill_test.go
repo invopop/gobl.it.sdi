@@ -1618,3 +1618,38 @@ func TestItemUnitLabelValidation(t *testing.T) {
 		})
 	}
 }
+
+func TestSupplierFiscalRegimeRF21(t *testing.T) {
+	inv := testInvoiceStandard(t)
+	inv.Supplier.Ext = inv.Supplier.Ext.Set(sdi.ExtKeyFiscalRegime, "RF21")
+	require.NoError(t, inv.Calculate())
+	assert.NoError(t, rules.Validate(inv))
+}
+
+func TestTaxNoteExemptTextValidation(t *testing.T) {
+	const msg = "VAT tax note with an exemption code must be 100 Latin-1 characters or fewer"
+	tests := []struct {
+		name  string
+		note  *tax.Note
+		valid bool
+	}{
+		{"fits", &tax.Note{Category: tax.CategoryVAT, Text: "Non soggette ex art. 7-ter D.Lgs. 10/2026", Ext: tax.ExtensionsOf(cbc.CodeMap{sdi.ExtKeyExempt: "N2.1"})}, true},
+		{"exactly 100 characters", &tax.Note{Category: tax.CategoryVAT, Text: strings.Repeat("à", 100), Ext: tax.ExtensionsOf(cbc.CodeMap{sdi.ExtKeyExempt: "N2.1"})}, true},
+		{"too long", &tax.Note{Category: tax.CategoryVAT, Text: strings.Repeat("a", 101), Ext: tax.ExtensionsOf(cbc.CodeMap{sdi.ExtKeyExempt: "N2.1"})}, false},
+		{"outside Latin-1", &tax.Note{Category: tax.CategoryVAT, Text: "Esente – art. 10", Ext: tax.ExtensionsOf(cbc.CodeMap{sdi.ExtKeyExempt: "N4"})}, false},
+		{"long note without exemption code", &tax.Note{Category: tax.CategoryVAT, Text: strings.Repeat("a", 101)}, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			inv := testInvoiceStandard(t)
+			inv.Tax.Notes = []*tax.Note{tt.note}
+			require.NoError(t, inv.Calculate())
+			err := rules.Validate(inv)
+			if tt.valid {
+				assert.NoError(t, err)
+				return
+			}
+			assert.ErrorContains(t, err, msg)
+		})
+	}
+}

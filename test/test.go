@@ -134,12 +134,12 @@ func LoadTestFile(file string, testPath string) *gobl.Envelope {
 
 // LoadSchema loads a XSD schema for validating XML documents
 func LoadSchema() (*xsd.Schema, error) {
-	return loadSchema("FatturaPA_v1.2.3.xsd")
+	return loadSchema("Schema_VFPR12_v1.2.4.xsd")
 }
 
 // LoadSimplifiedSchema loads the XSD schema for validating simplified invoices
 func LoadSimplifiedSchema() (*xsd.Schema, error) {
-	return loadSchema("SVFSM10_v1.0.2.xsd")
+	return loadSchema("Schema_VFSM10_v1.0.3.xsd")
 }
 
 func loadSchema(name string) (*xsd.Schema, error) {

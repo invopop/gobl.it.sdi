@@ -3,13 +3,13 @@
 	xmlns:ds="http://www.w3.org/2000/09/xmldsig#" 
 	xmlns="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" 
 	targetNamespace="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" 
-	version="1.2.3">
+	version="1.2.4">
   
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core.xsd" />
     
   <xs:element name="FatturaElettronica" type="FatturaElettronicaType">
     <xs:annotation>
-      <xs:documentation>XML schema fatture destinate a PA e privati in forma ordinaria 1.2.3</xs:documentation>
+      <xs:documentation>XML schema fatture destinate a PA e privati in forma ordinaria 1.2.4</xs:documentation>
     </xs:annotation>
   </xs:element>
   
@@ -215,7 +215,7 @@
       <xs:length value="2" />
       <xs:enumeration value="SI">
         <xs:annotation>
-          <xs:documentation>SI = Documento emesso secondo modalità e termini stabiliti con DM ai sensi dell'art. 73 DPR 633/72</xs:documentation>
+          <xs:documentation>SI = Documento emesso secondo modalità e termini stabiliti da Art.91 del D.Lgs. 10/2026 (ex art. 73 DPR 633/72)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
@@ -380,27 +380,27 @@
       </xs:enumeration>
       <xs:enumeration value="TD18">
         <xs:annotation>
-          <xs:documentation>Integrazione per acquisto di beni intracomunitari</xs:documentation>
+          <xs:documentation>Integrazione per acquisto di beni intraunionali</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD19">
         <xs:annotation>
-          <xs:documentation>Integrazione/autofattura per acquisto di beni ex art.17 c.2 DPR 633/72</xs:documentation>
+          <xs:documentation>Integrazione/autofattura per acquisto di beni da soggetti non residenti (art. 64, comma 2, e art. 72, comma 5, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD20">
         <xs:annotation>
-          <xs:documentation>Autofattura per regolarizzazione e integrazione delle fatture (ex art. 6 c.9-bis d.lgs. 471/97 o art.46 c.5 D.L. 331/93)</xs:documentation>
+          <xs:documentation>Autofattura per regolarizzazione e integrazione delle fatture (ex art. 6 c.9-bis d.lgs. 471/97 o art. 97, comma 5, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD21">
         <xs:annotation>
-          <xs:documentation>Autofattura per splafonamento</xs:documentation>
+          <xs:documentation>Autofattura per splafonamento (artt. 45-47 del D.Lgs. 10/2026; eventuale variazione ai sensi dell'art. 92 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD22">
         <xs:annotation>
-          <xs:documentation>Estrazione benida Deposito IVA</xs:documentation>
+          <xs:documentation>Estrazione beni da Deposito IVA</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD23">
@@ -410,17 +410,17 @@
       </xs:enumeration>
       <xs:enumeration value="TD24">
         <xs:annotation>
-          <xs:documentation>Fattura differita di cui all'art.21, comma 4, terzo periodo lett. a) DPR 633/72</xs:documentation>
+          <xs:documentation>Fattura differita di cui all'art. 72, comma 4, lett. a), del D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD25">
         <xs:annotation>
-          <xs:documentation>Fattura differita di cui all'art.21, comma 4, terzo periodo lett. b) DPR 633/72</xs:documentation>
+          <xs:documentation>Fattura differita di cui all'art. 72, comma 4, lett. b), del D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD26">
         <xs:annotation>
-          <xs:documentation>Cessione di beni ammortizzabili e per passaggi interni (ex art.36 DPR 633/72)</xs:documentation>
+          <xs:documentation>Cessione di beni ammortizzabili e passaggi interni (art. 63 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD27">
@@ -430,12 +430,12 @@
       </xs:enumeration>
       <xs:enumeration value="TD28">
         <xs:annotation>
-          <xs:documentation>Acquisti da San Marino con IVA (fattura cartacea)</xs:documentation>
+          <xs:documentation>Acquisti da San Marino con IVA (art. 50 del D.Lgs. 10/2026; restano ferme le modalità attuative specifiche)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="TD29">
         <xs:annotation>
-          <xs:documentation>Comunicazione per omessa o irregolare fatturazione da parte del cedente/prestatore italiano (art. 6, comma 8, D.Lgs. 471/97)</xs:documentation>
+          <xs:documentation>Comunicazione per omessa o irregolare fatturazione (art. 72 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
@@ -582,7 +582,7 @@
       <xs:length value="4" />
       <xs:enumeration value="RF01">
         <xs:annotation>
-          <xs:documentation> Regime ordinario</xs:documentation>
+          <xs:documentation>Regime ordinario</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF02">
@@ -592,42 +592,42 @@
       </xs:enumeration>
       <xs:enumeration value="RF04">
         <xs:annotation>
-          <xs:documentation>Agricoltura e attività connesse e pesca (artt. 34 e 34-bis, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Produttori agricoli; attività agricole connesse (Artt. 133 e 135 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF05">
         <xs:annotation>
-          <xs:documentation>Vendita sali e tabacchi (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Vendita tabacchi (art. 139, comma 1, lett. a), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF06">
         <xs:annotation>
-          <xs:documentation>Commercio dei fiammiferi (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Commercio fiammiferi</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF07">
         <xs:annotation>
-          <xs:documentation>Editoria (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Editoria (Art. 139, comma 1, lett. b), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF08">
         <xs:annotation>
-          <xs:documentation>Gestione di servizi di telefonia pubblica (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Telefonia/telecomunicazioni (Art. 139, comma 1, lett. c), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF09">
         <xs:annotation>
-          <xs:documentation>Rivendita di documenti di trasporto pubblico e di sosta (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Rivendita documenti di viaggio e sosta (Art. 139, comma 1, lett. d), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF10">
         <xs:annotation>
-          <xs:documentation>Intrattenimenti, giochi e altre attività	di cui alla tariffa allegata al D.P.R. 640/72 (art. 74, c.6, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Intrattenimenti, giochi e altre attività (Art. 139, comma 6, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF11">
         <xs:annotation>
-          <xs:documentation>Agenzie di viaggi e turismo (art. 74-ter, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Agenzie di viaggio e turismo (Art. 141 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF12">
@@ -637,27 +637,27 @@
       </xs:enumeration>
       <xs:enumeration value="RF13">
         <xs:annotation>
-          <xs:documentation>Vendite a domicilio (art. 25-bis, c.6, D.P.R. 600/1973)</xs:documentation>
+          <xs:documentation>Vendite a domicilio  (art. 39, c. 6 D.Lgs. 33/2025)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF14">
         <xs:annotation>
-          <xs:documentation>Rivendita di beni usati, di oggetti	d’arte, d’antiquariato o da collezione (art.	36, D.L. 41/1995)</xs:documentation>
+          <xs:documentation>Rivendita beni usati, arte e antiquariato (Artt. 143, 147  del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF15">
         <xs:annotation>
-          <xs:documentation>Agenzie di vendite all’asta di oggetti d’arte, antiquariato o da collezione (art. 40-bis, D.L. 41/1995)</xs:documentation>
+          <xs:documentation>Agenzie di vendite all'asta beni usati (Art. 148 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF16">
         <xs:annotation>
-          <xs:documentation>IVA per cassa P.A. (art. 6, c.5, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>IVA per cassa P.A. (Art. 24, comma 5, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF17">
         <xs:annotation>
-          <xs:documentation>IVA per cassa (art. 32-bis, D.L. 83/2012)</xs:documentation>
+          <xs:documentation>IVA per cassa (Art. 132 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF18">
@@ -667,12 +667,17 @@
       </xs:enumeration>
 	  <xs:enumeration value="RF19">
         <xs:annotation>
-          <xs:documentation>Regime forfettario</xs:documentation>
+          <xs:documentation>Regime forfetario (Artt. 232-243, D.Lgs. 117/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
 	  <xs:enumeration value="RF20">
         <xs:annotation>
           <xs:documentation>Regime transfrontaliero di Franchigia IVA (Direttiva UE 2020/285)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+	  <xs:enumeration value="RF21">
+        <xs:annotation>
+          <xs:documentation>Regime forfetario di cui all’art. 86 del Decreto Legislativo n. 117 del 3 luglio 2017</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
@@ -778,7 +783,7 @@
   <xs:complexType name="DatiVeicoliType">
     <xs:annotation>
       <xs:documentation>Blocco relativo ai dati dei Veicoli della Fattura Elettronica (da indicare nei casi di cessioni tra Paesi
-			membri di mezzi di trasporto nuovi, in base all'art. 38, comma 4 del dl 331 del 1993)</xs:documentation>
+			membri di mezzi di trasporto nuovi, in base all’art. 8, comma 4 del D.Lgs. 10/2026)</xs:documentation>
     </xs:annotation>
     <xs:sequence>
       <xs:element name="Data"           type="xs:date"      />
@@ -1078,7 +1083,7 @@
     <xs:restriction base="xs:string">
       <xs:enumeration value="N1">
         <xs:annotation>
-          <xs:documentation>Escluse ex. art. 15 del D.P.R. 633/1972</xs:documentation>
+          <xs:documentation>Escluse ex art. 29 del D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
 <!-- IL CODICE SEGUENTE (N2) NON SARA' PIU' VALIDO PER LE FATTURE EMESSE A PARTIRE DAL PRIMO GENNAIO 2021-->
@@ -1089,7 +1094,7 @@
       </xs:enumeration>
       <xs:enumeration value="N2.1">
         <xs:annotation>
-          <xs:documentation>Non soggette ad IVA ai sensi degli artt. da 7 a 7-septies del DPR 633/72</xs:documentation>
+          <xs:documentation>Non soggette ad IVA ai sensi dell’art. 2, comma1, art.15, artt. 17-20, art.22 D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N2.2">
@@ -1110,12 +1115,12 @@
       </xs:enumeration>
       <xs:enumeration value="N3.2">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - cessioni intracomunitarie</xs:documentation>
+          <xs:documentation>Non imponibili - cessioni intraunionali</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.3">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - cessioni verso San Marino</xs:documentation>
+          <xs:documentation>Non imponibili - cessioni verso San Marino (art. 50 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.4">
@@ -1125,12 +1130,12 @@
       </xs:enumeration>
       <xs:enumeration value="N3.5">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - a seguito di dichiarazioni d'intento</xs:documentation>
+          <xs:documentation>Non imponibili - a seguito di dichiarazioni d'intento (artt. 45, comma 1, lett. d), 46 e 47 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.6">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - altre operazioni che non concorrono alla formazione del plafond</xs:documentation>
+          <xs:documentation>Non imponibili - altre operazioni che non concorrono alla formazione del plafond (artt. 48, 49, 50 e 52 del D.Lgs. 10/2026, secondo il caso)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N4">
@@ -1140,7 +1145,7 @@
       </xs:enumeration>
       <xs:enumeration value="N5">
         <xs:annotation>
-          <xs:documentation>Regime del margine/IVA non esposta in fattura</xs:documentation>
+          <xs:documentation>Regime del margine/IVA non esposta in fattura (artt. 143-148 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
 <!-- IL CODICE SEGUENTE (N6) NON SARA' PIU' VALIDO PER LE FATTURE EMESSE A PARTIRE DAL PRIMO GENNAIO 2021-->
@@ -1156,7 +1161,7 @@
       </xs:enumeration>
       <xs:enumeration value="N6.2">
         <xs:annotation>
-          <xs:documentation>Inversione contabile - cessione di oro e argento ai sensi della legge 7/2000 nonché di oreficeria usata ad OPO</xs:documentation>
+          <xs:documentation>Inversione contabile - cessione di oro e argento nonché di oreficeria usata (art. 64, comma 5, del D.Lgs. 10/2026; per l'argento, v. anche art. 67, comma 7)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N6.3">
@@ -1196,7 +1201,7 @@
       </xs:enumeration>
       <xs:enumeration value="N7">
         <xs:annotation>
-          <xs:documentation>IVA assolta in altro stato UE (prestazione di servizi di telecomunicazioni, tele-radiodiffusione ed elettronici ex art. 7-octies lett. a, b, art. 74-sexies DPR 633/72)</xs:documentation>
+          <xs:documentation>IVA assolta in altro Stato UE e regimi OSS/IOSS (prestazione di servizi di telecomunicazioni, tele-radiodiffusione ed elettronici art. 23 e artt. 149-151 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
