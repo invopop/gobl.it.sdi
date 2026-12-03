@@ -216,9 +216,7 @@ func invoiceHasNoOrdinaryDocumentTypeTag(val any) bool {
 // invoiceWithinSimplifiedLimit applies SDI check 00460: the total may not
 // exceed 400.00 EUR, except for suppliers in the flat rate (RF19) or
 // cross-border franchise (RF20) regimes, and for credit and debit notes that
-// correct a preceding invoice. The third-sector flat rate (RF21), added in
-// specifications v1.10, is not an exception: check 00460 still names only
-// RF19 and RF20.
+// correct a preceding invoice.
 func invoiceWithinSimplifiedLimit(val any) bool {
 	inv, ok := val.(*bill.Invoice)
 	if !ok || inv == nil || inv.Totals == nil {
