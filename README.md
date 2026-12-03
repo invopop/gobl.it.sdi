@@ -53,7 +53,7 @@ Useful files:
 
 - [Ordinary invoice table view (EN)](https://www.agenziaentrate.gov.it/portale/documents/d/guest/table-view-b2b-ordinary-invoice_241120226) - by far the most comprehensible spec doc, for schema v1.2.4
 - [Simplified invoice table view (EN)](https://www.agenziaentrate.gov.it/portale/documents/d/guest/table-view-b2b-simplified-invoice_24112026) - the same for schema v1.0.3
-- [Technical specifications v1.10 (IT)](https://www.agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-10_) - SDI's checks and error codes for both formats, usable from 11 January 2027
+- [Technical specifications v1.10 (IT)](https://www.agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-10_) - SDI's checks and error codes for both formats; SDI applies them from 11 January 2027
 - [XSD V1.2.4](https://www.agenziaentrate.gov.it/portale/documents/d/guest/schema_vfpr12_v1-2-4_24112026)
 - [XSD V1.0.3 (FSM10) - simplified invoices](https://www.agenziaentrate.gov.it/portale/documents/d/guest/schema_vfsm10_v1-0-3_24112026)
 - [CIUS-IT (Italian Core Invoice Usage Specification) - EN16931 mappings](https://www.agid.gov.it/sites/default/files/repository_files/documentazione/eigor_cius_it_rel_1_0_0_accessibile_0.pdf)
