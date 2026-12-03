@@ -332,6 +332,10 @@ var extensions = []*cbc.Definition{
 				i18n.EN: "Cross-border VAT franchise (EU Directive 2020/285)",
 				i18n.IT: "Regime transfrontaliero di Franchigia IVA (Direttiva UE 2020/285)",
 			}},
+			{Code: "RF21", Name: i18n.String{
+				i18n.EN: "Flat rate for third-sector entities (Art. 86, Italian Legislative Decree 117/2017)",
+				i18n.IT: "Regime forfetario (art. 86, D.Lgs. 117/2017)",
+			}},
 		},
 	},
 	{
