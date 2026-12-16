@@ -40,8 +40,13 @@ func newPaymentData(inv *bill.Invoice) ([]*PaymentData, error) {
 	paymentData := []*PaymentData{}
 
 	if advances := paidAdvances(inv); len(advances) > 0 {
+		// Advances that leave nothing to pay are the full payment itself.
+		conditions := condizioniPagamentoAdvance
+		if amountDue(inv).IsZero() {
+			conditions = condizioniPagamentoFull
+		}
 		paymentData = append(paymentData, &PaymentData{
-			Conditions: condizioniPagamentoAdvance,
+			Conditions: conditions,
 			Payments:   prepareAdvancePaymentDetails(advances),
 		})
 	}

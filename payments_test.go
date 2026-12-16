@@ -5,6 +5,8 @@ import (
 
 	"github.com/invopop/gobl.it.sdi/test"
 	"github.com/invopop/gobl/bill"
+	"github.com/invopop/gobl/num"
+	"github.com/invopop/gobl/pay"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -107,9 +109,31 @@ func TestPayments(t *testing.T) {
 		dp := doc.Body[0].PaymentsData[0]
 
 		require.NotNil(t, dp)
-		assert.Equal(t, "TP03", dp.Conditions)
+		assert.Equal(t, "TP02", dp.Conditions)
 		assert.Len(t, dp.Payments, 1)
 		assert.Equal(t, "MP08", dp.Payments[0].Method)
 		assert.Equal(t, "241.00", dp.Payments[0].Amount)
+	})
+
+	t.Run("prepaid with several payment methods", func(t *testing.T) {
+		env := test.LoadTestFile("invoice-hotel.json", test.PathGOBLFatturaPA)
+		test.ModifyInvoice(env, func(inv *bill.Invoice) {
+			inv.Payment.Advances = []*pay.Record{
+				{Key: pay.MeansKeyCard, Description: "Card payment", Amount: num.MakeAmount(20000, 2)},
+				{Key: pay.MeansKeyCash, Description: "Cash payment", Amount: num.MakeAmount(4100, 2)},
+			}
+		})
+		require.NoError(t, env.Calculate())
+		doc, err := test.ConvertFromGOBL(env)
+		require.NoError(t, err)
+
+		require.Len(t, doc.Body[0].PaymentsData, 1)
+		dp := doc.Body[0].PaymentsData[0]
+		assert.Equal(t, "TP02", dp.Conditions)
+		require.Len(t, dp.Payments, 2)
+		assert.Equal(t, "MP08", dp.Payments[0].Method)
+		assert.Equal(t, "200.00", dp.Payments[0].Amount)
+		assert.Equal(t, "MP01", dp.Payments[1].Method)
+		assert.Equal(t, "41.00", dp.Payments[1].Amount)
 	})
 }
