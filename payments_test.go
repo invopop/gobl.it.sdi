@@ -115,6 +115,23 @@ func TestPayments(t *testing.T) {
 		assert.Equal(t, "241.00", dp.Payments[0].Amount)
 	})
 
+	t.Run("prepaid with payment instructions", func(t *testing.T) {
+		env := test.LoadTestFile("invoice-hotel.json", test.PathGOBLFatturaPA)
+		test.ModifyInvoice(env, func(inv *bill.Invoice) {
+			inv.Payment.Instructions = &pay.Instructions{Key: pay.MeansKeyCreditTransfer}
+		})
+		require.NoError(t, env.Calculate())
+		doc, err := test.ConvertFromGOBL(env)
+		require.NoError(t, err)
+
+		require.Len(t, doc.Body[0].PaymentsData, 1)
+		dp := doc.Body[0].PaymentsData[0]
+		assert.Equal(t, "TP02", dp.Conditions)
+		require.Len(t, dp.Payments, 1)
+		assert.Equal(t, "MP08", dp.Payments[0].Method)
+		assert.Equal(t, "241.00", dp.Payments[0].Amount)
+	})
+
 	t.Run("prepaid with several payment methods", func(t *testing.T) {
 		env := test.LoadTestFile("invoice-hotel.json", test.PathGOBLFatturaPA)
 		test.ModifyInvoice(env, func(inv *bill.Invoice) {

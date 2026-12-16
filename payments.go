@@ -143,9 +143,12 @@ func preparePaymentDetails(inv *bill.Invoice) ([]*PaymentDetailRow, error) {
 	}
 
 	// If there are no due dates, then a single DettaglioPagamento is created
-	// with everything the supplier is owed.
+	// with everything the supplier is owed, unless the advances already paid it.
 	if len(dp) == 0 {
 		due := amountDue(inv)
+		if due.IsZero() && len(paidAdvances(inv)) > 0 {
+			return nil, nil
+		}
 		br.Amount = formatAmount2(&due)
 		dp = append(dp, &br)
 	}
