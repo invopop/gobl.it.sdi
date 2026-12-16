@@ -160,6 +160,27 @@ func TestPaymentsSplitPayment(t *testing.T) {
 		assert.Equal(t, "932.00", dp.Payments[0].Amount)
 	})
 
+	t.Run("paid advances that cover the net amount are a full payment", func(t *testing.T) {
+		env := test.LoadTestFile("invoice-split-payment.json", test.PathGOBLFatturaPA)
+		test.ModifyInvoice(env, func(inv *bill.Invoice) {
+			inv.Payment.Instructions = nil
+			inv.Payment.Terms = nil
+			inv.Payment.Advances = []*pay.Record{
+				{Key: pay.MeansKeyCreditTransfer, Description: "Payment", Amount: num.MakeAmount(103200, 2)},
+				splitPaymentWaiver(),
+			}
+		})
+		require.NoError(t, env.Calculate())
+		doc, err := test.ConvertFromGOBL(env)
+		require.NoError(t, err)
+
+		require.Len(t, doc.Body[0].PaymentsData, 1)
+		dp := doc.Body[0].PaymentsData[0]
+		assert.Equal(t, "TP02", dp.Conditions)
+		require.Len(t, dp.Payments, 1)
+		assert.Equal(t, "1032.00", dp.Payments[0].Amount)
+	})
+
 	t.Run("a document calculated without the waiver advance comes to the same amount", func(t *testing.T) {
 		env := test.LoadTestFile("invoice-split-payment.json", test.PathGOBLFatturaPA)
 		test.ModifyInvoice(env, withoutSplitPaymentWaiver)
