@@ -229,4 +229,14 @@ func TestBodyInConversion(t *testing.T) {
 		_, err = test.ConvertToGOBL([]byte(strings.Replace(s, body, body+body, 1)))
 		assert.ErrorContains(t, err, "document holds 2 invoices; only single-invoice documents are supported")
 	})
+
+	t.Run("should reject a document with no body", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simple.xml"))
+		require.NoError(t, err)
+		s := string(data)
+		body := s[strings.Index(s, "<FatturaElettronicaBody>") : strings.Index(s, "</FatturaElettronicaBody>")+len("</FatturaElettronicaBody>")]
+
+		_, err = test.ConvertToGOBL([]byte(strings.Replace(s, body, "", 1)))
+		assert.ErrorContains(t, err, "unmarshal document: missing body")
+	})
 }
