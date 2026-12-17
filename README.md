@@ -66,6 +66,7 @@ The FatturaPA XML schema is quite large and complex. This library is not complet
 
 - FatturaPA allows multiple invoices within the document, but this library only supports a single invoice per transmission.
 - Only a subset of payment methods (ModalitaPagamento) are supported. See `payments.go` for the list of supported codes.
+- Fiscal regime RF21 is new in the v1.10 specifications, which SDI applies from 11 January 2027. Before that date SDI may reject an invoice with RF21; suppliers in that regime should keep using RF18 until then. The library does not check the date, since only the app that sends the invoice knows when SDI receives it.
 - Stamp duty is declared paid (`BolloVirtuale`) only from a stamp duty charge. A duty the supplier pays without charging it to the customer can't be declared; the Agenzia delle Entrate lists such invoices for the supplier to confirm when it computes the quarter's duty.
 
 Some of the optional elements currently not supported include:

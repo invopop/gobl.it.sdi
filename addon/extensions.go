@@ -335,6 +335,8 @@ var extensions = []*cbc.Definition{
 			{Code: "RF21", Name: i18n.String{
 				i18n.EN: "Flat rate for third-sector entities (Art. 86, Italian Legislative Decree 117/2017)",
 				i18n.IT: "Regime forfetario (art. 86, D.Lgs. 117/2017)",
+			}, Desc: i18n.String{
+				i18n.EN: "New in the FatturaPA specifications v1.10, which SDI applies from 11 January 2027. Before that date, SDI may reject an invoice with RF21: use RF18 and name the regime in the invoice notes.",
 			}},
 		},
 	},
