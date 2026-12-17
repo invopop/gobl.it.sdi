@@ -196,6 +196,23 @@ Note that when converting from FatturaPA to GOBL:
 2. Only the first invoice in the XML file will be processed if the document contains multiple invoices.
 3. The resulting GOBL invoice will include the Italian SDI addon (`sdi.V1`) to maintain compatibility with FatturaPA-specific fields.
 
+##### Reading the header only
+
+`ParseHeader` reads only the header of an ordinary or simplified FatturaPA document, so it provides the transmission data and the customer even when `Parse` can't decode or convert the body, as long as the XML is well formed:
+
+```golang
+header, err := fatturapa.ParseHeader(xmlData)
+if err != nil {
+    panic(err)
+}
+
+// CodiceDestinatario, as written in DatiTrasmissione
+code := header.TransmissionData.RecipientCode
+
+// CessionarioCommittente, as a GOBL party
+customer := header.Customer
+```
+
 ### CLI
 
 The command line interface can be useful for situations when you're using a language other than Golang in your application. Download one of the [pre-compiled `gobl.fatturapa` releases](https://github.com/invopop/gobl.it.sdi/releases) or install with:
