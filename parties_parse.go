@@ -20,10 +20,9 @@ func goblOrgPartyFromSupplier(supplier *Supplier) *org.Party {
 	goblOrgPartyAddRegistration(party, supplier.Registration)
 	goblOrgPartyAddContact(party, supplier.Contact)
 
-	if party.Addresses == nil {
-		party.Addresses = []*org.Address{}
+	if supplier.Address != nil {
+		party.Addresses = []*org.Address{goblOrgAddressFromAddress(supplier.Address)}
 	}
-	party.Addresses = append(party.Addresses, goblOrgAddressFromAddress(supplier.Address))
 
 	return party
 }
@@ -37,10 +36,9 @@ func goblOrgPartyFromCustomer(customer *Customer) *org.Party {
 
 	goblOrgPartyAddIdentity(party, customer.Identity)
 
-	if party.Addresses == nil {
-		party.Addresses = []*org.Address{}
+	if customer.Address != nil {
+		party.Addresses = []*org.Address{goblOrgAddressFromAddress(customer.Address)}
 	}
-	party.Addresses = append(party.Addresses, goblOrgAddressFromAddress(customer.Address))
 
 	return party
 }
