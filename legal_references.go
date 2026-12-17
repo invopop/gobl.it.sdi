@@ -17,13 +17,18 @@ import (
 var legalReferences2027From = cal.MakeDate(2027, time.January, 1)
 
 // legalReferences2027 holds the v1.10 RiferimentoNormativo texts for the
-// exemption codes whose description cites the new law. Other codes keep the
-// addon's description. The field is a String100LatinType, so N7 is a short
-// form of the official text.
+// exemption codes whose description v1.10 changes. Other codes keep the
+// addon's description. The field is a String100LatinType, so N3.5, N3.6,
+// N6.2 and N7 are short forms of the official texts.
 var legalReferences2027 = map[cbc.Code]string{
 	"N1":   "Escluse ex art. 29 del D.Lgs. 10/2026",
 	"N2.1": "Non soggette ad IVA ai sensi dell'art. 2, comma 1, art. 15, artt. 17-20, art. 22 D.Lgs. 10/2026",
 	"N3.2": "Non imponibili - cessioni intraunionali",
+	"N3.3": "Non imponibili - cessioni verso San Marino (art. 50 del D.Lgs. 10/2026)",
+	"N3.5": "Non imponibili - dichiarazioni d'intento (artt. 45, c.1, lett. d), 46 e 47 D.Lgs. 10/2026)",
+	"N3.6": "Non imponibili - altre operazioni fuori plafond (artt. 48, 49, 50 e 52 D.Lgs. 10/2026)",
+	"N5":   "Regime del margine/IVA non esposta in fattura (artt. 143-148 del D.Lgs. 10/2026)",
+	"N6.2": "Inversione contabile - cessione di oro e argento e oreficeria usata (art. 64, c.5, D.Lgs. 10/2026)",
 	"N7":   "IVA assolta in altro Stato UE e regimi OSS/IOSS (art. 23 e artt. 149-151 D.Lgs. 10/2026)",
 }
 
@@ -45,7 +50,8 @@ func citesLaw2027(inv *bill.Invoice) bool {
 //  1. the text of a VAT tax note on the invoice with the same exemption code,
 //     so customers can write their own reference;
 //  2. for invoices issued from 1 January 2027, the code's text citing
-//     D.Lgs. 10/2026, if it has one (N1, N2.1, N3.2 and N7);
+//     D.Lgs. 10/2026, if it has one (N1, N2.1, N3.2, N3.3, N3.5, N3.6,
+//     N5, N6.2 and N7);
 //  3. the code's Italian description in the addon.
 //
 // It returns an empty string when ext has no exemption code.

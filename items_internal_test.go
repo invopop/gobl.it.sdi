@@ -40,6 +40,11 @@ func TestFindRiferimentoNormativo(t *testing.T) {
 		assert.Equal(t, "Escluse ex art. 29 del D.Lgs. 10/2026", findRiferimentoNormativo(inv2027, exemptExt("N1")))
 		assert.Equal(t, "Non soggette ad IVA ai sensi dell'art. 2, comma 1, art. 15, artt. 17-20, art. 22 D.Lgs. 10/2026", findRiferimentoNormativo(inv2027, exemptExt("N2.1")))
 		assert.Equal(t, "Non imponibili - cessioni intraunionali", findRiferimentoNormativo(inv2027, exemptExt("N3.2")))
+		assert.Equal(t, "Non imponibili - cessioni verso San Marino (art. 50 del D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N3.3")))
+		assert.Equal(t, "Non imponibili - dichiarazioni d'intento (artt. 45, c.1, lett. d), 46 e 47 D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N3.5")))
+		assert.Equal(t, "Non imponibili - altre operazioni fuori plafond (artt. 48, 49, 50 e 52 D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N3.6")))
+		assert.Equal(t, "Regime del margine/IVA non esposta in fattura (artt. 143-148 del D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N5")))
+		assert.Equal(t, "Inversione contabile - cessione di oro e argento e oreficeria usata (art. 64, c.5, D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N6.2")))
 		assert.Equal(t, "IVA assolta in altro Stato UE e regimi OSS/IOSS (art. 23 e artt. 149-151 D.Lgs. 10/2026)", findRiferimentoNormativo(inv2027, exemptExt("N7")))
 	})
 
