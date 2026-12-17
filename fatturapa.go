@@ -163,6 +163,9 @@ func Parse(doc []byte) (*gobl.Envelope, error) {
 	})); err != nil {
 		return nil, fmt.Errorf("unmarshal document: %w", err)
 	}
+	if len(d.Body) == 0 {
+		return nil, errors.New("unmarshal document: missing body")
+	}
 	if len(d.Body) > 1 {
 		return nil, fmt.Errorf("unmarshal document: document holds %d invoices; only single-invoice documents are supported", len(d.Body))
 	}
