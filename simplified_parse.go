@@ -1,6 +1,7 @@
 package fatturapa
 
 import (
+	"encoding/xml"
 	"errors"
 	"fmt"
 
@@ -52,6 +53,29 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 	}
 
 	return gobl.Envelop(inv)
+}
+
+// parseSimplifiedHeader reads only the header of a
+// FatturaElettronicaSemplificata document.
+func parseSimplifiedHeader(doc []byte) (*ParsedHeader, error) {
+	d := new(struct {
+		XMLName xml.Name          `xml:"p:FatturaElettronicaSemplificata"`
+		Header  *SimplifiedHeader `xml:"FatturaElettronicaHeader"`
+	})
+	if err := xmlctx.Unmarshal(doc, d, xmlctx.WithNamespaces(map[string]string{
+		"p":  namespaceFatturaPASimplified,
+		"ds": namespaceDSig,
+	})); err != nil {
+		return nil, fmt.Errorf("unmarshal document: %w", err)
+	}
+	if d.Header == nil {
+		return nil, errors.New("unmarshal document: missing header")
+	}
+
+	return &ParsedHeader{
+		TransmissionData: d.Header.TransmissionData,
+		Customer:         goblOrgPartyFromSimplifiedCustomer(d.Header.Customer),
+	}, nil
 }
 
 func goblOrgPartyFromSimplifiedSupplier(supplier *SimplifiedSupplier) *org.Party {
