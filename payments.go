@@ -40,8 +40,13 @@ func newPaymentData(inv *bill.Invoice) ([]*PaymentData, error) {
 	paymentData := []*PaymentData{}
 
 	if advances := paidAdvances(inv); len(advances) > 0 {
+		// Advances that leave nothing to pay are the full payment itself.
+		conditions := condizioniPagamentoAdvance
+		if amountDue(inv).IsZero() {
+			conditions = condizioniPagamentoFull
+		}
 		paymentData = append(paymentData, &PaymentData{
-			Conditions: condizioniPagamentoAdvance,
+			Conditions: conditions,
 			Payments:   prepareAdvancePaymentDetails(advances),
 		})
 	}
@@ -138,9 +143,12 @@ func preparePaymentDetails(inv *bill.Invoice) ([]*PaymentDetailRow, error) {
 	}
 
 	// If there are no due dates, then a single DettaglioPagamento is created
-	// with everything the supplier is owed.
+	// with everything the supplier is owed, unless the advances already paid it.
 	if len(dp) == 0 {
 		due := amountDue(inv)
+		if due.IsZero() && len(paidAdvances(inv)) > 0 {
+			return nil, nil
+		}
 		br.Amount = formatAmount2(&due)
 		dp = append(dp, &br)
 	}

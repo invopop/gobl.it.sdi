@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	fatturapa "github.com/invopop/gobl.it.sdi"
 	sdi "github.com/invopop/gobl.it.sdi/addon"
 	"github.com/invopop/gobl.it.sdi/test"
 	"github.com/invopop/gobl/bill"
@@ -142,5 +143,120 @@ func TestHeaderIssuerInConversion(t *testing.T) {
 
 		assert.Nil(t, inv.Ordering)
 		assert.Empty(t, inv.Tax.Ext.Get(sdi.ExtKeyIssuerType).String())
+	})
+}
+
+func TestParseHeader(t *testing.T) {
+	t.Run("should read the transmission data and customer of an ordinary invoice", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simple.xml"))
+		require.NoError(t, err)
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.TransmissionData)
+		assert.Equal(t, "ABCDEF1", h.TransmissionData.RecipientCode)
+		assert.Equal(t, "FPR12", h.TransmissionData.TransmissionFormat)
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Equal(t, l10n.TaxCountryCode("IT"), h.Customer.TaxID.Country)
+		assert.Equal(t, cbc.Code("09876543217"), h.Customer.TaxID.Code)
+		assert.Equal(t, "MARIO LEONI", h.Customer.Name)
+	})
+
+	t.Run("should read the transmission data and customer of a simplified invoice", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simplified-credit-note.xml"))
+		require.NoError(t, err)
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.TransmissionData)
+		assert.Equal(t, "0000000", h.TransmissionData.RecipientCode)
+		assert.Equal(t, "FSM10", h.TransmissionData.TransmissionFormat)
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Empty(t, h.Customer.TaxID.Code)
+		require.Len(t, h.Customer.Identities, 1)
+		assert.Equal(t, cbc.Code("RSSGNN60R30H501U"), h.Customer.Identities[0].Code)
+	})
+
+	t.Run("should read the header of a document whose body Parse rejects", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-despatch.xml"))
+		require.NoError(t, err)
+		valid := "<RiferimentoNumeroLinea>1</RiferimentoNumeroLinea>"
+		require.Equal(t, 1, strings.Count(string(data), valid))
+		data = []byte(strings.Replace(string(data), valid, "<RiferimentoNumeroLinea>uno</RiferimentoNumeroLinea>", 1))
+
+		_, err = fatturapa.Parse(data)
+		require.Error(t, err)
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.TransmissionData)
+		assert.Equal(t, "M5UXCR5", h.TransmissionData.RecipientCode)
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Equal(t, cbc.Code("13029381004"), h.Customer.TaxID.Code)
+	})
+
+	t.Run("should read the header of a simplified document with no body", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simplified-credit-note.xml"))
+		require.NoError(t, err)
+		doc := string(data)
+		require.Equal(t, 1, strings.Count(doc, "<FatturaElettronicaBody>"))
+		start := strings.Index(doc, "<FatturaElettronicaBody>")
+		end := strings.Index(doc, "</FatturaElettronicaBody>") + len("</FatturaElettronicaBody>")
+		data = []byte(doc[:start] + doc[end:])
+		require.NotContains(t, string(data), "FatturaElettronicaBody")
+
+		_, err = fatturapa.Parse(data)
+		require.Error(t, err)
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.Customer)
+		require.Len(t, h.Customer.Identities, 1)
+		assert.Equal(t, cbc.Code("RSSGNN60R30H501U"), h.Customer.Identities[0].Code)
+	})
+
+	t.Run("should read a customer without a Sede", func(t *testing.T) {
+		data := invoiceWithoutSede(t, "CessionarioCommittente")
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Equal(t, cbc.Code("09876543217"), h.Customer.TaxID.Code)
+		assert.Empty(t, h.Customer.Addresses)
+	})
+
+	t.Run("should read a windows-1252 document", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-windows1252.xml"))
+		require.NoError(t, err)
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Equal(t, cbc.Code("09876543217"), h.Customer.TaxID.Code)
+	})
+
+	t.Run("should return an error when the header is missing", func(t *testing.T) {
+		ordinary := []byte(`<p:FatturaElettronica xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" versione="FPR12">` +
+			`<FatturaElettronicaBody></FatturaElettronicaBody>` +
+			`</p:FatturaElettronica>`)
+		simplified := []byte(`<p:FatturaElettronicaSemplificata xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.0" versione="FSM10">` +
+			`<FatturaElettronicaBody></FatturaElettronicaBody>` +
+			`</p:FatturaElettronicaSemplificata>`)
+
+		_, err := fatturapa.ParseHeader(ordinary)
+		assert.EqualError(t, err, "unmarshal document: missing header")
+		_, err = fatturapa.ParseHeader(simplified)
+		assert.EqualError(t, err, "unmarshal document: missing header")
 	})
 }

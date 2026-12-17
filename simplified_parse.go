@@ -1,6 +1,7 @@
 package fatturapa
 
 import (
+	"encoding/xml"
 	"errors"
 	"fmt"
 
@@ -29,6 +30,9 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 	if d.Header == nil || len(d.Body) == 0 {
 		return nil, errors.New("unmarshal document: missing header or body")
 	}
+	if len(d.Body) > 1 {
+		return nil, fmt.Errorf("unmarshal document: document holds %d invoices; only single-invoice documents are supported", len(d.Body))
+	}
 
 	inv := new(bill.Invoice)
 	inv.Addons = tax.WithAddons(sdi.V1)
@@ -38,7 +42,6 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 		goblBillInvoiceAddTransmission(inv, d.Header.TransmissionData)
 	}
 
-	// TODO: add support for multiple bodies
 	if err := goblBillInvoiceAddSimplifiedBody(inv, d.Body[0]); err != nil {
 		return nil, err
 	}
@@ -50,6 +53,29 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 	}
 
 	return gobl.Envelop(inv)
+}
+
+// parseSimplifiedHeader reads only the header of a
+// FatturaElettronicaSemplificata document.
+func parseSimplifiedHeader(doc []byte) (*ParsedHeader, error) {
+	d := new(struct {
+		XMLName xml.Name          `xml:"p:FatturaElettronicaSemplificata"`
+		Header  *SimplifiedHeader `xml:"FatturaElettronicaHeader"`
+	})
+	if err := xmlctx.Unmarshal(doc, d, xmlctx.WithNamespaces(map[string]string{
+		"p":  namespaceFatturaPASimplified,
+		"ds": namespaceDSig,
+	})); err != nil {
+		return nil, fmt.Errorf("unmarshal document: %w", err)
+	}
+	if d.Header == nil {
+		return nil, errors.New("unmarshal document: missing header")
+	}
+
+	return &ParsedHeader{
+		TransmissionData: d.Header.TransmissionData,
+		Customer:         goblOrgPartyFromSimplifiedCustomer(d.Header.Customer),
+	}, nil
 }
 
 func goblOrgPartyFromSimplifiedSupplier(supplier *SimplifiedSupplier) *org.Party {

@@ -3,6 +3,7 @@ package fatturapa_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	sdi "github.com/invopop/gobl.it.sdi/addon"
@@ -217,5 +218,25 @@ func TestBodyInConversion(t *testing.T) {
 		assert.Equal(t, "1220.00", inv.Totals.TotalWithTax.String())
 		assert.Equal(t, "980.00", inv.Totals.Payable.String())
 		assert.Nil(t, inv.Totals.Rounding)
+	})
+
+	t.Run("should reject a document with more than one invoice", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simple.xml"))
+		require.NoError(t, err)
+		s := string(data)
+		body := s[strings.Index(s, "<FatturaElettronicaBody>") : strings.Index(s, "</FatturaElettronicaBody>")+len("</FatturaElettronicaBody>")]
+
+		_, err = test.ConvertToGOBL([]byte(strings.Replace(s, body, body+body, 1)))
+		assert.ErrorContains(t, err, "document holds 2 invoices; only single-invoice documents are supported")
+	})
+
+	t.Run("should reject a document with no body", func(t *testing.T) {
+		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simple.xml"))
+		require.NoError(t, err)
+		s := string(data)
+		body := s[strings.Index(s, "<FatturaElettronicaBody>") : strings.Index(s, "</FatturaElettronicaBody>")+len("</FatturaElettronicaBody>")]
+
+		_, err = test.ConvertToGOBL([]byte(strings.Replace(s, body, "", 1)))
+		assert.ErrorContains(t, err, "unmarshal document: missing body")
 	})
 }
