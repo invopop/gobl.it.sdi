@@ -222,6 +222,18 @@ func TestParseHeader(t *testing.T) {
 		assert.Equal(t, cbc.Code("RSSGNN60R30H501U"), h.Customer.Identities[0].Code)
 	})
 
+	t.Run("should read a customer without a Sede", func(t *testing.T) {
+		data := invoiceWithoutSede(t, "CessionarioCommittente")
+
+		h, err := fatturapa.ParseHeader(data)
+		require.NoError(t, err)
+
+		require.NotNil(t, h.Customer)
+		require.NotNil(t, h.Customer.TaxID)
+		assert.Equal(t, cbc.Code("09876543217"), h.Customer.TaxID.Code)
+		assert.Empty(t, h.Customer.Addresses)
+	})
+
 	t.Run("should read a windows-1252 document", func(t *testing.T) {
 		data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-windows1252.xml"))
 		require.NoError(t, err)

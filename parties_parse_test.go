@@ -3,6 +3,7 @@ package fatturapa_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/invopop/gobl.it.sdi/test"
@@ -145,4 +146,51 @@ func TestPartiesInConversion(t *testing.T) {
 		// Foreign customers might have different country codes
 		assert.NotEqual(t, l10n.IT, customer.TaxID.Country)
 	})
+
+	t.Run("should convert a supplier without a Sede", func(t *testing.T) {
+		data := invoiceWithoutSede(t, "CedentePrestatore")
+
+		env, err := test.ConvertToGOBL(data)
+		require.NoError(t, err)
+
+		invoice, ok := env.Extract().(*bill.Invoice)
+		require.True(t, ok)
+		require.NotNil(t, invoice.Supplier)
+		assert.Empty(t, invoice.Supplier.Addresses)
+	})
+
+	t.Run("should convert a customer without a Sede", func(t *testing.T) {
+		data := invoiceWithoutSede(t, "CessionarioCommittente")
+
+		env, err := test.ConvertToGOBL(data)
+		require.NoError(t, err)
+
+		invoice, ok := env.Extract().(*bill.Invoice)
+		require.True(t, ok)
+		require.NotNil(t, invoice.Customer)
+		assert.Empty(t, invoice.Customer.Addresses)
+	})
+}
+
+// invoiceWithoutSede returns invoice-simple.xml with the Sede of the given
+// party block removed.
+func invoiceWithoutSede(t *testing.T, block string) []byte {
+	t.Helper()
+
+	data, err := os.ReadFile(filepath.Join(test.GetDataPath(test.PathFatturaPAGOBL), "invoice-simple.xml"))
+	require.NoError(t, err)
+	doc := string(data)
+
+	start := strings.Index(doc, "<"+block+">")
+	end := strings.Index(doc, "</"+block+">")
+	require.True(t, start >= 0 && end > start)
+	party := doc[start:end]
+
+	require.Equal(t, 1, strings.Count(party, "<Sede>"))
+	sedeStart := strings.Index(party, "<Sede>")
+	sedeEnd := strings.Index(party, "</Sede>") + len("</Sede>")
+	cut := party[:sedeStart] + party[sedeEnd:]
+	require.NotContains(t, cut, "Sede")
+
+	return []byte(doc[:start] + cut + doc[end:])
 }
