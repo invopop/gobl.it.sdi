@@ -138,7 +138,8 @@ func newInvoice(env *gobl.Envelope, invoice *bill.Invoice, config *config) (*Inv
 }
 
 // Parse expects the XML document bytes and provides a new GOBL
-// envelope containing the invoice.
+// envelope containing the invoice. A document that holds more than one
+// invoice returns an error.
 func Parse(doc []byte) (*gobl.Envelope, error) {
 	// Convert document to UTF-8 if needed
 	convertedDoc, err := convertToUTF8(doc)
@@ -162,6 +163,9 @@ func Parse(doc []byte) (*gobl.Envelope, error) {
 	})); err != nil {
 		return nil, fmt.Errorf("unmarshal document: %w", err)
 	}
+	if len(d.Body) > 1 {
+		return nil, fmt.Errorf("unmarshal document: document holds %d invoices; only single-invoice documents are supported", len(d.Body))
+	}
 
 	// Verify signature. Standin for now.
 	// Skip signature verification for now
@@ -180,7 +184,6 @@ func Parse(doc []byte) (*gobl.Envelope, error) {
 	goblBillInvoiceAddHeader(inv, d.Header)
 
 	// Retrieves information from the body and adds it to the invoice
-	// TODO: add support for multiple bodies
 	if err := goblBillInvoiceAddBody(inv, d.Body[0]); err != nil {
 		return nil, err
 	}

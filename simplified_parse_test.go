@@ -1,6 +1,7 @@
 package fatturapa_test
 
 import (
+	"strings"
 	"testing"
 
 	fatturapa "github.com/invopop/gobl.it.sdi"
@@ -112,6 +113,19 @@ func TestSimplifiedParse(t *testing.T) {
 			<DatiIVA><Imposta>0.00</Imposta></DatiIVA>
 		</DatiBeniServizi>`))
 		assert.ErrorContains(t, err, "zero VAT without a rate or exemption")
+	})
+
+	t.Run("more than one invoice", func(t *testing.T) {
+		s := string(simplifiedXML(`
+		<DatiBeniServizi>
+			<Descrizione>Pranzo</Descrizione>
+			<Importo>22.00</Importo>
+			<DatiIVA><Aliquota>10.00</Aliquota></DatiIVA>
+		</DatiBeniServizi>`))
+		body := s[strings.Index(s, "<FatturaElettronicaBody>") : strings.Index(s, "</FatturaElettronicaBody>")+len("</FatturaElettronicaBody>")]
+
+		_, err := fatturapa.Parse([]byte(strings.Replace(s, body, body+body, 1)))
+		assert.ErrorContains(t, err, "document holds 2 invoices; only single-invoice documents are supported")
 	})
 
 	t.Run("converted invoices keep their total with tax", func(t *testing.T) {

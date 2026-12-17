@@ -29,6 +29,9 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 	if d.Header == nil || len(d.Body) == 0 {
 		return nil, errors.New("unmarshal document: missing header or body")
 	}
+	if len(d.Body) > 1 {
+		return nil, fmt.Errorf("unmarshal document: document holds %d invoices; only single-invoice documents are supported", len(d.Body))
+	}
 
 	inv := new(bill.Invoice)
 	inv.Addons = tax.WithAddons(sdi.V1)
@@ -38,7 +41,6 @@ func parseSimplified(doc []byte) (*gobl.Envelope, error) {
 		goblBillInvoiceAddTransmission(inv, d.Header.TransmissionData)
 	}
 
-	// TODO: add support for multiple bodies
 	if err := goblBillInvoiceAddSimplifiedBody(inv, d.Body[0]); err != nil {
 		return nil, err
 	}

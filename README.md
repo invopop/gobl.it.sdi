@@ -89,7 +89,7 @@ Parsing a simplified invoice gives one line per entry, priced with VAT included.
 
 Converting from FatturaPA to GOBL has some limitations:
 
-- Currently, only one invoice per XML file is supported. FatturaPA allows multiple invoices in a single transmission, but this library only processes the first one.
+- Only one invoice per XML file is supported. FatturaPA allows multiple invoices in a single document, and `Parse` returns an error for a document that holds more than one.
 - Digital signature validation is not fully implemented. While the library can parse signed documents, it does not currently validate all aspects of the signature.
 
 ## Usage
@@ -193,7 +193,7 @@ if err = os.WriteFile("./invoice.json", jsonData, 0644); err != nil {
 Note that when converting from FatturaPA to GOBL:
 
 1. The XML document must contain a valid digital signature. The library will check for the presence of a signature but does not currently perform full signature validation.
-2. Only the first invoice in the XML file will be processed if the document contains multiple invoices.
+2. A document that holds more than one invoice returns an error.
 3. The resulting GOBL invoice will include the Italian SDI addon (`sdi.V1`) to maintain compatibility with FatturaPA-specific fields.
 
 ### CLI
