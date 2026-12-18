@@ -188,7 +188,7 @@ func newSimplifiedEntry(inv *bill.Invoice, description string, amount num.Amount
 
 	e.goodsServices.VAT.Rate = formatPercentageWithZero(e.vat.Percent)
 	e.goodsServices.TaxNature = exemptExtensionCode(e.vat.Ext)
-	e.goodsServices.LegalReference = findRiferimentoNormativo(&tax.RateTotal{Ext: e.vat.Ext})
+	e.goodsServices.LegalReference = findRiferimentoNormativo(inv, e.vat.Ext)
 
 	pricesIncludeVAT := inv.Tax != nil && inv.Tax.PricesInclude == tax.CategoryVAT
 	if e.vat.Percent != nil && !pricesIncludeVAT {

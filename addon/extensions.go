@@ -332,6 +332,12 @@ var extensions = []*cbc.Definition{
 				i18n.EN: "Cross-border VAT franchise (EU Directive 2020/285)",
 				i18n.IT: "Regime transfrontaliero di Franchigia IVA (Direttiva UE 2020/285)",
 			}},
+			{Code: "RF21", Name: i18n.String{
+				i18n.EN: "Flat rate for third-sector entities (Art. 86, Italian Legislative Decree 117/2017)",
+				i18n.IT: "Regime forfetario (art. 86, D.Lgs. 117/2017)",
+			}, Desc: i18n.String{
+				i18n.EN: "New in the FatturaPA specifications v1.10, which SDI applies from 11 January 2027. Before that date, SDI may reject an invoice with RF21: use RF18 and name the regime in the invoice notes.",
+			}},
 		},
 	},
 	{
@@ -352,8 +358,8 @@ var extensions = []*cbc.Definition{
 			{
 				Code: "N2.1",
 				Name: i18n.String{
-					i18n.EN: "Not subject pursuant to Art. 7, DPR 633/72",
-					i18n.IT: "Non soggette ex. art. 7 del D.P.R. 633/72",
+					i18n.EN: "Not subject pursuant to Arts. 7 to 7-septies, DPR 633/72",
+					i18n.IT: "Non soggette ex artt. da 7 a 7-septies del D.P.R. 633/72",
 				},
 			},
 			{

@@ -1,0 +1,170 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "679a2f25-7483-11ec-9722-7ea2cb436ff6",
+		"dig": {
+			"alg": "sha256",
+			"val": "2291c8b022a750cf612d6c07ff114b8d827d61e160e3e6fd3eb731ffd8c5af1b"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "IT",
+		"$addons": [
+			"it-sdi-v1"
+		],
+		"$tags": [
+			"reverse-charge"
+		],
+		"uuid": "0190c0ec-8109-756b-a4f0-88c4b542ab6f",
+		"type": "standard",
+		"series": "SAMPLE",
+		"code": "010",
+		"issue_date": "2027-01-11",
+		"currency": "EUR",
+		"tax": {
+			"ext": {
+				"it-sdi-document-type": "TD01",
+				"it-sdi-format": "FPR12"
+			},
+			"notes": [
+				{
+					"cat": "VAT",
+					"key": "reverse-charge",
+					"text": "Reverse Charge / Inversione del soggetto passivo"
+				}
+			]
+		},
+		"supplier": {
+			"name": "Tech Solutions S.r.l.",
+			"tax_id": {
+				"country": "IT",
+				"code": "12345678903"
+			},
+			"addresses": [
+				{
+					"num": "15",
+					"street": "Via Roma",
+					"locality": "Milano",
+					"region": "MI",
+					"code": "20100",
+					"country": "IT"
+				}
+			],
+			"registration": {
+				"currency": "EUR",
+				"office": "MI",
+				"entry": "123456"
+			},
+			"ext": {
+				"it-sdi-fiscal-regime": "RF21"
+			}
+		},
+		"customer": {
+			"name": "Acme GmbH",
+			"tax_id": {
+				"country": "DE",
+				"code": "111111125"
+			},
+			"addresses": [
+				{
+					"num": "10",
+					"street": "Friedrichstrasse",
+					"locality": "Berlin",
+					"code": "10117",
+					"country": "DE"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "20",
+				"item": {
+					"name": "Development services",
+					"price": "90.00",
+					"unit": "h"
+				},
+				"sum": "1800.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "outside-scope",
+						"ext": {
+							"it-sdi-exempt": "N2.1"
+						}
+					}
+				],
+				"total": "1800.00"
+			},
+			{
+				"i": 2,
+				"quantity": "1",
+				"item": {
+					"name": "Consulting services",
+					"price": "500.00",
+					"unit": "h"
+				},
+				"sum": "500.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "outside-scope",
+						"ext": {
+							"it-sdi-exempt": "N2.1"
+						}
+					}
+				],
+				"total": "500.00"
+			}
+		],
+		"payment": {
+			"instructions": {
+				"key": "credit-transfer",
+				"credit_transfer": [
+					{
+						"iban": "IT60X0542811101000000123456",
+						"bic": "BCITITMM",
+						"name": "BANCA POPOLARE DI MILANO"
+					}
+				],
+				"ext": {
+					"it-sdi-payment-means": "MP05"
+				}
+			}
+		},
+		"totals": {
+			"sum": "2300.00",
+			"total": "2300.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "outside-scope",
+								"ext": {
+									"it-sdi-exempt": "N2.1"
+								},
+								"base": "2300.00",
+								"amount": "0.00"
+							}
+						],
+						"amount": "0.00"
+					}
+				],
+				"sum": "0.00"
+			},
+			"tax": "0.00",
+			"total_with_tax": "2300.00",
+			"payable": "2300.00"
+		},
+		"notes": [
+			{
+				"key": "legal",
+				"src": "reverse-charge",
+				"text": "Reverse Charge / Inversione del soggetto passivo"
+			}
+		]
+	}
+}

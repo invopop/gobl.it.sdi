@@ -113,6 +113,14 @@ func newAddon() *tax.AddonDef {
 				or cover intra-EU supplies (art. 21-bis DPR 633/72). Sales to a habitual exporter
 				(~N3.5~) and stamp duty exemptions (~NB1~, ~NB2~, ~NB3~) need the ordinary format,
 				the only one that carries the declaration of intent and those codes.
+
+				## Exemption references
+
+				Every VAT exemption code (~it-sdi-exempt~) is sent with a reference to the law
+				behind it (RiferimentoNormativo). The conversion writes the description of the code:
+				invoices issued from 1 January 2027 cite D.Lgs. 10/2026, which replaces DPR 633/72,
+				and earlier ones cite DPR 633/72. To give your own text, add a VAT tax note with the
+				same ~it-sdi-exempt~ code; the text may have up to 100 Latin-1 characters.
 			`),
 		},
 		Extensions: extensions,

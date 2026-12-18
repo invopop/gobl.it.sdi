@@ -4,14 +4,14 @@
 	xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
 	xmlns="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.0"
 	targetNamespace="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.0"
-	version="1.0.2">
+	version="1.0.3">
 
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core.xsd" />
   
   <xs:element name="FatturaElettronicaSemplificata" type="FatturaElettronicaType">
     <xs:annotation>
       <xs:documentation>
-				XML schema fatture destinate a privati in forma semplificata 1.0.2
+				XML schema fatture destinate a privati in forma semplificata 1.0.3
 			</xs:documentation>
     </xs:annotation>
   </xs:element>
@@ -103,16 +103,6 @@
       <xs:element name="ElementiRettificati" type="String1000LatinType" />
     </xs:sequence>
   </xs:complexType>
-  <xs:simpleType name="Art73Type">
-    <xs:restriction base="xs:string">
-      <xs:length value="2" />
-      <xs:enumeration value="SI">
-        <xs:annotation>
-          <xs:documentation>SI = Documento emesso secondo modalità e termini stabiliti con DM ai sensi dell'art. 73 DPR 633/72</xs:documentation>
-        </xs:annotation>
-      </xs:enumeration>
-    </xs:restriction>
-  </xs:simpleType>
   <xs:simpleType name="TipoDocumentoType">
     <xs:restriction base="xs:string">
       <xs:length value="4" />
@@ -186,7 +176,7 @@
       <xs:length value="4" />
       <xs:enumeration value="RF01">
         <xs:annotation>
-          <xs:documentation> Regime ordinario</xs:documentation>
+          <xs:documentation>Regime ordinario</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF02">
@@ -196,42 +186,42 @@
       </xs:enumeration>
       <xs:enumeration value="RF04">
         <xs:annotation>
-          <xs:documentation>Agricoltura e attività connesse e pesca (artt. 34 e 34-bis, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Produttori agricoli; attività agricole connesse (Artt. 133 e 135 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF05">
         <xs:annotation>
-          <xs:documentation>Vendita sali e tabacchi (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Vendita tabacchi (art. 139, comma 1, lett. a), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF06">
         <xs:annotation>
-          <xs:documentation>Commercio dei fiammiferi (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Commercio fiammiferi</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF07">
         <xs:annotation>
-          <xs:documentation>Editoria (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Editoria (Art. 139, comma 1, lett. b), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF08">
         <xs:annotation>
-          <xs:documentation>Gestione di servizi di telefonia pubblica (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Telefonia/telecomunicazioni (Art. 139, comma 1, lett. c), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF09">
         <xs:annotation>
-          <xs:documentation>Rivendita di documenti di trasporto pubblico e di sosta (art. 74, c.1, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Rivendita documenti di viaggio e sosta (Art. 139, comma 1, lett. d), del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF10">
         <xs:annotation>
-          <xs:documentation>Intrattenimenti, giochi e altre attività	di cui alla tariffa allegata al D.P.R. 640/72 (art. 74, c.6, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Intrattenimenti, giochi e altre attività (Art. 139, comma 6, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF11">
         <xs:annotation>
-          <xs:documentation>Agenzie di viaggi e turismo (art. 74-ter, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>Agenzie di viaggio e turismo (Art. 141 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF12">
@@ -241,27 +231,27 @@
       </xs:enumeration>
       <xs:enumeration value="RF13">
         <xs:annotation>
-          <xs:documentation>Vendite a domicilio (art. 25-bis, c.6, D.P.R. 600/1973)</xs:documentation>
+          <xs:documentation>Vendite a domicilio  (art. 39, c. 6 D.Lgs. 33/2025)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF14">
         <xs:annotation>
-          <xs:documentation>Rivendita di beni usati, di oggetti	d’arte, d’antiquariato o da collezione (art.	36, D.L. 41/1995)</xs:documentation>
+          <xs:documentation>Rivendita beni usati, arte e antiquariato (Artt. 143, 147  del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF15">
         <xs:annotation>
-          <xs:documentation>Agenzie di vendite all’asta di oggetti d’arte, antiquariato o da collezione (art. 40-bis, D.L. 41/1995)</xs:documentation>
+          <xs:documentation>Agenzie di vendite all'asta beni usati (Art. 148 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF16">
         <xs:annotation>
-          <xs:documentation>IVA per cassa P.A. (art. 6, c.5, D.P.R. 633/1972)</xs:documentation>
+          <xs:documentation>IVA per cassa P.A. (Art. 24, comma 5, del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF17">
         <xs:annotation>
-          <xs:documentation>IVA per cassa (art. 32-bis, D.L. 83/2012)</xs:documentation>
+          <xs:documentation>IVA per cassa (Art. 132 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="RF18">
@@ -271,12 +261,17 @@
       </xs:enumeration>
 	  <xs:enumeration value="RF19">
         <xs:annotation>
-          <xs:documentation>Regime forfettario</xs:documentation>
+          <xs:documentation>Regime forfetario (Artt. 232-243, D.Lgs. 117/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
 	  <xs:enumeration value="RF20">
         <xs:annotation>
           <xs:documentation>Regime transfrontaliero di Franchigia IVA (Direttiva UE 2020/285)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+	  <xs:enumeration value="RF21">
+        <xs:annotation>
+          <xs:documentation>Regime forfetario di cui all’art. 86 del Decreto Legislativo n. 117 del 3 luglio 2017</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
@@ -372,7 +367,7 @@
     <xs:restriction base="xs:string">
       <xs:enumeration value="N1">
         <xs:annotation>
-          <xs:documentation>Escluse ex. art. 15 del D.P.R. 633/1972</xs:documentation>
+          <xs:documentation>Escluse ex art. 29 del D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
 <!-- IL CODICE SEGUENTE (N2) NON SARA' PIU' VALIDO PER LE FATTURE EMESSE A PARTIRE DAL PRIMO GENNAIO 2021-->
@@ -383,7 +378,7 @@
       </xs:enumeration>
       <xs:enumeration value="N2.1">
         <xs:annotation>
-          <xs:documentation>Non soggette ad IVA ai sensi degli artt. da 7 a 7-septies del DPR 633/72</xs:documentation>
+          <xs:documentation>Non soggette ad IVA ai sensi dell’art. 2, comma1, art.15, artt. 17-20, art.22 D.Lgs. 10/2026</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N2.2">
@@ -404,12 +399,12 @@
       </xs:enumeration>
       <xs:enumeration value="N3.2">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - cessioni intracomunitarie</xs:documentation>
+          <xs:documentation>Non imponibili - cessioni intraunionali</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.3">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - cessioni verso San Marino</xs:documentation>
+          <xs:documentation>Non imponibili - cessioni verso San Marino (art. 50 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.4">
@@ -419,12 +414,12 @@
       </xs:enumeration>
       <xs:enumeration value="N3.5">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - a seguito di dichiarazioni d'intento</xs:documentation>
+          <xs:documentation>Non imponibili - a seguito di dichiarazioni d'intento (artt. 45, comma 1, lett. d), 46 e 47 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N3.6">
         <xs:annotation>
-          <xs:documentation>Non Imponibili - altre operazioni che non concorrono alla formazione del plafond</xs:documentation>
+          <xs:documentation>Non imponibili - altre operazioni che non concorrono alla formazione del plafond (artt. 48, 49, 50 e 52 del D.Lgs. 10/2026, secondo il caso)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="N4">
@@ -434,7 +429,7 @@
       </xs:enumeration>
       <xs:enumeration value="N5">
         <xs:annotation>
-          <xs:documentation>Regime del margine/IVA non esposta in fattura</xs:documentation>
+          <xs:documentation>Regime del margine/IVA non esposta in fattura (artt. 143-148 del D.Lgs. 10/2026)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
