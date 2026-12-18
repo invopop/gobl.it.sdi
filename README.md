@@ -56,6 +56,9 @@ Useful files:
 - [Technical specifications v1.10 (IT)](https://www.agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-10_) - SDI's checks and error codes for both formats; SDI applies them from 11 January 2027
 - [XSD V1.2.4](https://www.agenziaentrate.gov.it/portale/documents/d/guest/schema_vfpr12_v1-2-4_24112026)
 - [XSD V1.0.3 (FSM10) - simplified invoices](https://www.agenziaentrate.gov.it/portale/documents/d/guest/schema_vfsm10_v1-0-3_24112026)
+- [SDI notifications XSD v1.1 - public administration](https://www.fatturapa.gov.it/export/documenti/messaggi/v1.0/MessaggiTypes_v1.1.xsd)
+- [SDI receipts XSD v1.0 - business](https://www.agenziaentrate.gov.it/portale/documents/20143/288192/ST+Fatturazione+elettronica+-+MessaggiFatturaTypes_MessaggiFatturaTypes_v1.0.xsd/2b799419-1311-d901-80cf-8a64d4e23522)
+- [Examples of business receipts](https://www.agenziaentrate.gov.it/portale/web/guest/esempi-fattura-hash-e-ricevute) - the files in `test/data/notifications` come from here and from fatturapa.gov.it
 - [CIUS-IT (Italian Core Invoice Usage Specification) - EN16931 mappings](https://www.agid.gov.it/sites/default/files/repository_files/documentazione/eigor_cius_it_rel_1_0_0_accessibile_0.pdf)
 
 ## Limitations
@@ -213,6 +216,49 @@ code := header.TransmissionData.RecipientCode
 // CessionarioCommittente, as a GOBL party
 customer := header.Customer
 ```
+
+#### SDI notifications
+
+`ParseNotification` reads a notification SDI sends about a submitted invoice into a GOBL status. The status has the notification's `MessageId` as its code and one line with the `it-sdi-notification` code and the reasons. The `it-sdi` addon derives the status type and the line and reason keys when the status is calculated:
+
+```golang
+import (
+    "github.com/invopop/gobl"
+    fatturapa "github.com/invopop/gobl.it.sdi"
+    sdi "github.com/invopop/gobl.it.sdi/addon"
+)
+
+st, err := fatturapa.ParseNotification(xmlData)
+if err != nil {
+    panic(err)
+}
+
+// The notification names neither the supplier nor the transmission format,
+// which a failed delivery (MC) needs, so both come from the invoice.
+st.Supplier = inv.Supplier
+st.Lines[0].Ext = st.Lines[0].Ext.Set(sdi.ExtKeyFormat, inv.Tax.Ext.Get(sdi.ExtKeyFormat))
+
+env, err := gobl.Envelop(st)
+if err != nil {
+    panic(err)
+}
+
+// Validate reports what is still missing, such as the format on a failed delivery.
+if err := env.Validate(); err != nil {
+    panic(err)
+}
+```
+
+| Root element | Schema | Code |
+| --- | --- | --- |
+| `RicevutaConsegna` | both | `RC` |
+| `NotificaScarto` / `RicevutaScarto` | public administration / business | `NS` |
+| `NotificaMancataConsegna` / `RicevutaImpossibilitaRecapito` | public administration / business | `MC` |
+| `AttestazioneTrasmissioneFattura` | public administration | `AT` |
+| `NotificaDecorrenzaTermini` | public administration | `DT` |
+| `NotificaEsito` | public administration | `EC01` or `EC02`, from `EsitoCommittente` |
+
+Root elements are matched by name, whatever their namespace. A `NotificaEsito` whose outcome is missing or unknown gives a line without a code, and any other root returns an error. The reasons come from `ListaErrori` for NS, with each SDI error code as a fault code, from `Descrizione` for MC, and from the `EsitoCommittente` description for EC02.
 
 ### CLI
 
