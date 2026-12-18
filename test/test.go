@@ -36,6 +36,9 @@ const (
 
 	// PathInvalid is the path to the test data for the invalid FatturaPA
 	PathInvalid = "invalid"
+
+	// PathNotifications is the path to the official SDI notification examples
+	PathNotifications = "notifications"
 )
 
 // UpdateOut is a flag that can be set to update example files in test/data and test/data/out
